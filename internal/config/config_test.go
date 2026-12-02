@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
@@ -31,9 +32,12 @@ func TestSaveLoadRoundTrip(t *testing.T) {
 	if err := c.Save(path); err != nil {
 		t.Fatal(err)
 	}
-	info, _ := os.Stat(path)
-	if info.Mode().Perm() != 0o600 {
-		t.Errorf("config not private: %v", info.Mode())
+	if runtime.GOOS != "windows" {
+		// Windows has no Unix permission bits; the file lands 0666 there.
+		info, _ := os.Stat(path)
+		if info.Mode().Perm() != 0o600 {
+			t.Errorf("config not private: %v", info.Mode())
+		}
 	}
 	back, err := Load(path)
 	if err != nil {
