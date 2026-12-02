@@ -159,3 +159,7 @@ vulnerability.
 ## License
 
 MIT - see [LICENSE](LICENSE).
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
