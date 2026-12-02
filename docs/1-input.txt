@@ -1,0 +1,10 @@
+$ soxi meeting.wav
+Input File     : 'meeting.wav'
+Channels       : 1
+Sample Rate    : 16000
+Precision      : 16-bit
+Duration       : 00:00:10.27 = 164352 samples ~ 770.4 CDDA sectors
+
+$ whisper-cli -m ggml-tiny.en.bin -f meeting.wav -nt -np -l en
+
+Um, hey Sam, thanks for the update. The Vox PenBuild is green. And the Get Hub checks passed. I will review it this afternoon.

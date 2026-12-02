@@ -1,0 +1,5 @@
+/voxpen
+/voxpen.exe
+*.wav
+!docs/*.wav
+models/

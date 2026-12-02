@@ -1,0 +1,6 @@
+$ voxpen transcribe meeting.wav --profile email
+voxpen: 10.3s of audio, profile email, 2 dictionary terms, model ggml-tiny.en.bin - transcribing...
+Hey Sam, thanks for the update. The voxpen build is green, and the GitHub checks passed. I will review it this afternoon.
+
+Best,
+Ahmed
