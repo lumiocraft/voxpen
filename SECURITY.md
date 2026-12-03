@@ -2,9 +2,9 @@
 
 ## Reporting a vulnerability
 
-Email lumio@lumiocraft.dev with a description and a reproducer. Please
-do not open a public issue for security reports. You can expect a first
-response within a few days.
+Open a private security advisory at https://github.com/lumiocraft/voxpen/security/advisories/new
+with a description and a reproducer. Please do not open a public issue for
+security reports. You can expect a first response within a few days.
 
 ## Scope and privacy model
 
