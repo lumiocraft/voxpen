@@ -9,6 +9,28 @@ models always get wrong. Everything runs offline through whisper.cpp.
 One native binary, **6.4 MB**, **~2 ms startup**. No Electron, no
 runtime, no installer. Dictation only - no modes to learn.
 
+## Start here on Windows
+
+There is no ready-made download yet. voxpen is two pieces: the voxpen program, and whisper.cpp as its speech engine. Budget a few minutes.
+
+1. Install Go from [go.dev/dl](https://go.dev/dl/) (the Windows installer).
+2. Get the code: on the repository page click the green **Code** button, then **Download ZIP**, then right-click the ZIP and choose **Extract All**.
+3. Open the `voxpen-main` folder, hold **Shift** and right-click an empty part of it, then choose **Open PowerShell window here** (Windows 11: **Open in Terminal**).
+4. Build voxpen:
+
+   ```powershell
+   go build -trimpath -ldflags="-s -w" -o voxpen.exe .
+   ```
+
+5. Install the speech engine, whisper.cpp, and put `whisper-cli.exe` on your PATH as the project's install notes describe.
+6. Check the whole chain:
+
+   ```powershell
+   .\voxpen.exe doctor
+   ```
+
+   `doctor` tests the microphone, the whisper.cpp binary, the speech model and the paste path, and prints the exact fix for whatever is missing. Fix what it reports, then start the daemon.
+
 ## The problem
 
 Speech models hear words, not writing. A raw whisper.cpp transcript of a
